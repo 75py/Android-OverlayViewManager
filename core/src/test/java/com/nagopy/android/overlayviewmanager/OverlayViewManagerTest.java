@@ -1,5 +1,6 @@
 package com.nagopy.android.overlayviewmanager;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertSame;
@@ -66,11 +67,12 @@ public class OverlayViewManagerTest {
         assertNotNull(hidden);
         assertNotNull(disposed);
     }
-    @Test public void applicationBrightnessIsRejectedAtFactory() {
+    @Test public void applicationBrightnessIsAcceptedAtFactory() {
         Application application = RuntimeEnvironment.getApplication();
         OverlayViewManager.init(application);
         OverlaySpec spec = new OverlaySpec.Builder().setScreenBrightness(.5f).build();
-        assertThrows(IllegalArgumentException.class, () -> OverlayViewManager.getInstance().newOverlayView(new View(application), spec));
+        OverlayView<View> handle = OverlayViewManager.getInstance().newOverlayView(new View(application), spec);
+        assertEquals(spec, handle.getSpec());
     }
     @Test public void factoryRejectsAnAlreadyParentedViewAndDestroyedActivity() {
         Application application = RuntimeEnvironment.getApplication();

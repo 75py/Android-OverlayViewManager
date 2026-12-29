@@ -645,3 +645,8 @@ PR70（CI公開タスク・移行文書・未参照画像）を `87c753d`、PR71
 ユーザー決定によりC1はdata class維持の互換性方針をKDoc/移行ガイドに明記、C2/C4は現状維持、C3は上記3.1着手前タスクへ追加した。C2のLIBRARY_GROUP方針と、現実装にあるLIBRARY/TESTS等のscopeを区別して記録し、注釈は変更していない。Codexが直接実装・検証、Claudeが対向レビュー。公開APIシグネチャ・enum・README未公開表記・CHANGELOG日付は不変。
 
 API23は26/26（220.09秒）、API26は26/26（202.95秒）、API35は31/31（244.88秒）、すべてfailure/error/skip0。時間はGradle実行の実測値。API23/26のSDK条件対象外5件は成功やskipに加算しない。API35はfreeform2件を含む。指定Gradle全タスク、161 unit tests、lintエラー0、Release公開タスク成功。AVD設定は復元し専用AVDを終了済み。最終PRと統合SHA/CIの証跡は[PR66](https://github.com/75py/Android-OverlayViewManager/pull/66)の最新コメントを参照する。詳細と再現条件は[レビュー対応記録](docs/coordination/3.0.0/2026-11-01-review-fixes.md#c1c4のユーザー決定と追加端末検証)。
+
+
+### 2026-12-29: application scopeの明るさ変更を復活
+
+設計書の判断事項4で、`screenBrightness` をActivity scopeに限定していた。公開中のTemporary Brightnessは、ほかのアプリの上に出すオーバーレイで明るさを変えるため、この制限のままでは3.0.0へ移行できない。ユーザー決定により、2.xと同じく両方のscopeで使えるように戻した。引数検査の削除、回帰テスト、文書の更新だけで、公開APIのシグネチャは変更していない。

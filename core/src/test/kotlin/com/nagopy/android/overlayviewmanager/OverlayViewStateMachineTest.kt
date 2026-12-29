@@ -188,13 +188,21 @@ class OverlayViewStateMachineTest {
         assertEquals(OverlayState.CONFIGURED, overlay.state)
     }
 
-    @Test fun applicationBrightnessIsRejectedForUpdate() {
+    @Test fun applicationBrightnessIsAppliedUpdatedAndCleared() {
+        ShadowSettings.setCanDrawOverlays(true)
+        val backend = RecordingBackend()
         val overlay = OverlayView.create(
-            View(RuntimeEnvironment.getApplication()), OverlayScope.APPLICATION, RecordingBackend(), OverlaySpec(),
+            View(RuntimeEnvironment.getApplication()), OverlayScope.APPLICATION, backend, OverlaySpec(screenBrightness = .4f),
         )
-        assertThrows(IllegalArgumentException::class.java) {
-            overlay.update(OverlaySpec(screenBrightness = .4f))
-        }
+
+        assertTrue(overlay.show().isSuccess)
+        assertEquals(.4f, backend.lastSuccessfulParams!!.screenBrightness, 0f)
+
+        assertTrue(overlay.update(overlay.spec.copy(screenBrightness = 0f)).isSuccess)
+        assertEquals(0f, backend.lastSuccessfulParams!!.screenBrightness, 0f)
+
+        assertTrue(overlay.update(overlay.spec.copy(screenBrightness = null)).isSuccess)
+        assertEquals(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE, backend.lastSuccessfulParams!!.screenBrightness, 0f)
     }
 
     @Test

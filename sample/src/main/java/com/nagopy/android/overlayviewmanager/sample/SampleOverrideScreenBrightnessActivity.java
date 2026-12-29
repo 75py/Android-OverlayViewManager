@@ -33,8 +33,8 @@ import com.nagopy.android.overlayviewmanager.sample.databinding.ActivitySampleOv
 
 /**
  * Activity-scoped, fully transparent overlay whose only job is to carry
- * {@link OverlaySpec#getScreenBrightness()}. Brightness override is available for activity-scoped
- * overlays only; application-scoped specs reject it.
+ * {@link OverlaySpec#getScreenBrightness()}. Application-scoped overlays accept it too, and then it
+ * also applies while other apps are in the foreground.
  */
 public class SampleOverrideScreenBrightnessActivity extends BaseSampleWithCodeActivity implements SeekBar.OnSeekBarChangeListener {
 
