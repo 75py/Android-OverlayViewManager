@@ -11,13 +11,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "GLDirectMem=off", channel: "0"}
-          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "GLDirectMem=off HasSharedSlotsHostMemoryAllocator=off GLAsyncSwap=off GLDMA=off GLDMA2=off", channel: "0"}
-          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "none=on", channel: "3"}
-          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "none=on", channel: "1"}
-          - {image: "android-37.0;google_apis_playstore_ps16k", gpu: swiftshader_indirect, features: "none=on", channel: "3"}
-          - {image: "android-24;google_apis", gpu: swiftshader_indirect, features: "none=on", channel: "0"}
-    name: "${{ matrix.image }} ${{ matrix.features }} channel ${{ matrix.channel }}"
+          - {image: "android-24;google_apis", cores: 2, gpu: swiftshader_indirect, features: "none=on", channel: "0"}
+          - {image: "android-24;google_apis", cores: 1, gpu: swiftshader_indirect, features: "none=on", channel: "0"}
+          - {image: "android-24;default", cores: 2, gpu: swiftshader_indirect, features: "none=on", channel: "0"}
+          - {image: "android-24;google_apis", cores: 2, gpu: off, features: "none=on", channel: "0"}
+          - {image: "android-25;google_apis", cores: 2, gpu: swiftshader_indirect, features: "none=on", channel: "0"}
+          - {image: "android-26;google_apis", cores: 2, gpu: swiftshader_indirect, features: "none=on", channel: "0"}
+    name: "${{ matrix.image }} ${{ matrix.cores }} ${{ matrix.gpu }}"
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -38,9 +38,9 @@ jobs:
           "$adb" keygen "$HOME/.android/adbkey"; "$adb" start-server
           start=$(date +%s)
           "$ANDROID_HOME/emulator/emulator" -version | head -1
-          "$ANDROID_HOME/emulator/emulator" -avd p -memory 4096 -cores 4 -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} > emulator.log 2>&1 &
-          for _ in $(seq 150); do [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null)" = 1 ] && break; sleep 2; done
-          echo "PROBE booted $("$adb" shell getprop sys.boot_completed) after $(( $(date +%s) - start )) s, API $("$adb" shell getprop ro.build.version.sdk)"
+          "$ANDROID_HOME/emulator/emulator" -avd p -memory 4096 -cores ${{ matrix.cores }} -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} > emulator.log 2>&1 &
+          for _ in $(seq 100); do [ "$(timeout 10 "$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ] && break; sleep 2; done
+          timeout 20 "$adb" devices; echo "PROBE booted $(timeout 20 "$adb" shell getprop sys.boot_completed) after $(( $(date +%s) - start )) s, API $(timeout 20 "$adb" shell getprop ro.build.version.sdk)"
           sleep 60
           for i in 1 2 3; do
             timeout 60 "$adb" shell 'am start -W -a android.settings.SETTINGS > /dev/null; sleep 5; uiautomator dump /data/local/tmp/s.xml > /dev/null; grep -o "text=\"[A-Z][^\"]*\"" /data/local/tmp/s.xml | head -5 | tr "\n" " "' || true
@@ -49,5 +49,5 @@ jobs:
           done
           echo "PROBE crashes: $(timeout 30 "$adb" logcat -b crash -d | grep -cE 'FATAL|Fatal signal|>>> ')"
           timeout 30 "$adb" logcat -b crash -d | grep -E 'Process:|Cmdline|>>>|signal|Abort' | sort | uniq -c | sort -rn | head -12
-          timeout 30 "$adb" shell 'cmd statusbar help 2>&1 | head -5; settings get global sysui_demo_allowed; pm list packages | grep -c .' || true
+          timeout 30 "$adb" shell 'service call statusbar 1;  settings get global sysui_demo_allowed; pm list packages | grep -c .' || true
           grep -iE "gpu|vulkan|error|fatal" emulator.log | head -20
