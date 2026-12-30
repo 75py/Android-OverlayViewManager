@@ -50,7 +50,6 @@ public class OverlayViewManager private constructor(private val application: App
     private fun <T : View> newApplicationOverlay(view: T, spec: OverlaySpec): OverlayView<T> {
         requireMainThread()
         require(view.parent == null) { "The managed view must not already have a parent." }
-        require(spec.screenBrightness == null) { "screenBrightness is supported only for activity overlays." }
         return OverlayView.create(view, OverlayScope.APPLICATION, OverlayWindowManager.getApplicationInstance(), spec, permission)
     }
 

@@ -22,7 +22,7 @@ pre {
 </style>
 <ul>
     <li>Override the screen brightness with a transparent activity-scoped overlay (OverlaySpec.screenBrightness)
-    <li>Brightness override is available for activity-scoped overlays only
+    <li>Application-scoped overlays accept it too, and then it also applies over other apps
 </ul>
 <pre class="prettyprint">
 public class SampleOverrideScreenBrightnessActivity extends BaseSampleWithCodeActivity implements SeekBar.OnSeekBarChangeListener {

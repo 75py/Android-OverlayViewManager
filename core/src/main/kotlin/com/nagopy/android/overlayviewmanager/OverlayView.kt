@@ -148,7 +148,6 @@ public class OverlayView<T : View> private constructor(
     @MainThread
     public fun update(spec: OverlaySpec): OverlayResult {
         requireMainThread()
-        requireApplicationBrightnessIsAbsent(spec)
         if (currentState == OverlayState.DISPOSED) return disposedFailure()
         val nextDragListener = nextDragListener(spec)
         if (currentState == OverlayState.CONFIGURED) {
@@ -444,7 +443,7 @@ public class OverlayView<T : View> private constructor(
         if (value.allowOutsideBounds) flags = flags or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
         if (value.touchMode == OverlayTouchMode.PASS_THROUGH) flags = flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
         type = if (scope == OverlayScope.ACTIVITY) WindowManager.LayoutParams.TYPE_APPLICATION else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else WindowManager.LayoutParams.TYPE_SYSTEM_ALERT
-        if (scope == OverlayScope.ACTIVITY && value.screenBrightness != null) screenBrightness = value.screenBrightness
+        value.screenBrightness?.let { screenBrightness = it }
     }
 
     private fun success(changed: Boolean, preserveDiagnostic: Boolean = false): OverlayResult {
@@ -501,12 +500,6 @@ public class OverlayView<T : View> private constructor(
             PassThroughOpacityRegistry.register(this, spec.alpha)
         } else {
             PassThroughOpacityRegistry.unregister(this)
-        }
-    }
-
-    private fun requireApplicationBrightnessIsAbsent(spec: OverlaySpec) {
-        require(scope != OverlayScope.APPLICATION || spec.screenBrightness == null) {
-            "screenBrightness is supported only for activity overlays."
         }
     }
 

@@ -33,6 +33,10 @@ import android.view.ViewGroup
  * Across 3.x minor versions, binary compatibility of constructor/copy calls from already
  * compiled intermediate libraries is not guaranteed. Recompile those libraries against the
  * selected version when upgrading; default values do not preserve the old JVM signatures.
+ *
+ * @property screenBrightness the screen brightness, from 0 to 1, requested while the overlay is
+ * attached, or `null` to request none. In application scope the request also applies while other
+ * apps are in the foreground. Android decides which window's request takes effect.
  */
 public data class OverlaySpec constructor(
     public val width: Int = ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -149,7 +153,7 @@ public data class OverlaySpec constructor(
             this.allowOutsideBounds = allowOutsideBounds
         }
 
-        /** Sets the optional normalized screen-brightness override. */
+        /** Sets the optional normalized screen-brightness override. See [OverlaySpec.screenBrightness]. */
         public fun setScreenBrightness(brightness: Float?): Builder = apply {
             brightness?.let { validateUnitInterval(it, "screenBrightness") }
             screenBrightness = brightness
