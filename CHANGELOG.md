@@ -1,6 +1,7 @@
 # Change Log
 
-## 3.0.0 (Unreleased)
+## [3.0.0](https://github.com/75py/Android-OverlayViewManager/tree/3.0.0) (2026-12-30)
+[Full Changelog](https://github.com/75py/Android-OverlayViewManager/compare/2.0.0...3.0.0)
 
 - Introduce immutable `OverlaySpec` configuration, Java builders and Kotlin copy-based updates, and synchronous `OverlayResult` outcomes with classified failures.
 - Define Activity/application ownership and explicit transactional disposal. Activity destruction releases owned references; application owners retain failed-disposal handles for retry.

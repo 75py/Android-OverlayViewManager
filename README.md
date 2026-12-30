@@ -2,13 +2,13 @@
 
 OverlayViewManager manages Android overlay views with explicit configuration, synchronous operation results, and Activity or application ownership. Java and Kotlin callers use the same API.
 
-This branch documents **3.0.0 (unreleased)**. For an existing 2.x application, start with the [migration guide](docs/migration/2.x-to-3.0.md). It has not been published yet, so do not assume a 3.0.0 artifact is available.
+This README documents **3.0.0**. For an existing 2.x application, start with the [migration guide](docs/migration/2.x-to-3.0.md).
 
 ## Requirements and installation
 
 The library supports Android API 23 and later. This repository builds with JDK 17, Gradle 9.4.1, AGP 9.2.1, and Android SDK 36. Its Android modules use AGP's built-in Kotlin support.
 
-Add JitPack to your dependency repositories, then use an available release or commit version:
+Add JitPack to your dependency repositories, then add the library:
 
 ```groovy
 dependencyResolutionManagement {
@@ -22,11 +22,11 @@ dependencyResolutionManagement {
 
 ```groovy
 dependencies {
-    implementation 'com.github.75py:Android-OverlayViewManager:<version>'
+    implementation 'com.github.75py:Android-OverlayViewManager:3.0.0'
 }
 ```
 
-The JitPack build of this coordinate can only be checked once a 3.0.0 tag exists. See the [sample project](sample/) for source dependencies during development.
+See the [sample project](sample/) for source dependencies during development.
 
 ## Initialize once per process
 
