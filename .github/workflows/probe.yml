@@ -11,11 +11,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "-GLDirectMem"}
-          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "-HasSharedSlotsHostMemoryAllocator"}
-          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "-Vulkan,-GLDirectMem,-HasSharedSlotsHostMemoryAllocator"}
-          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "-HostComposition,-GLDirectMem"}
-    name: "${{ matrix.image }} ${{ matrix.features }}"
+          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "GLDirectMem=off", channel: "0"}
+          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "GLDirectMem=off HasSharedSlotsHostMemoryAllocator=off GLAsyncSwap=off GLDMA=off GLDMA2=off", channel: "0"}
+          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "none=on", channel: "3"}
+          - {image: "android-37.2;google_apis_playstore", gpu: swiftshader_indirect, features: "none=on", channel: "1"}
+          - {image: "android-37.0;google_apis_playstore_ps16k", gpu: swiftshader_indirect, features: "none=on", channel: "3"}
+          - {image: "android-24;google_apis", gpu: swiftshader_indirect, features: "none=on", channel: "0"}
+    name: "${{ matrix.image }} ${{ matrix.features }} channel ${{ matrix.channel }}"
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -29,11 +31,14 @@ jobs:
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
           image="system-images;${{ matrix.image }};x86_64"
           yes | "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null || true
+          [ "${{ matrix.channel }}" = 0 ] || yes | "$tools/sdkmanager" --channel=${{ matrix.channel }} --install emulator > /dev/null || true
+          mkdir -p "$HOME/.android"; for f in ${{ matrix.features }}; do echo "${f%=*} = ${f#*=}"; done > "$HOME/.android/advancedFeatures.ini"
+          "$tools/sdkmanager" --list --include_obsolete 2>/dev/null | grep -E "system-images;android-(37|CANARY)[^ ]*x86_64" | awk '{print "IMG", $1}' | sort -u
           echo no | "$tools/avdmanager" create avd --force --name p --package "$image" --device pixel_7 || true
           "$adb" keygen "$HOME/.android/adbkey"; "$adb" start-server
           start=$(date +%s)
           "$ANDROID_HOME/emulator/emulator" -version | head -1
-          "$ANDROID_HOME/emulator/emulator" -avd p -memory 4096 -cores 4 -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} -feature "${{ matrix.features }}" > emulator.log 2>&1 &
+          "$ANDROID_HOME/emulator/emulator" -avd p -memory 4096 -cores 4 -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} > emulator.log 2>&1 &
           for _ in $(seq 150); do [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null)" = 1 ] && break; sleep 2; done
           echo "PROBE booted $("$adb" shell getprop sys.boot_completed) after $(( $(date +%s) - start )) s, API $("$adb" shell getprop ro.build.version.sdk)"
           sleep 60
