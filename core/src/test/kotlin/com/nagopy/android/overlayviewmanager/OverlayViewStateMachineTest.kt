@@ -508,6 +508,72 @@ class OverlayViewStateMachineTest {
         assertEquals(0, backend.updateCalls)
     }
 
+    @Test fun updateBeforeShowReplacesThePendingConfigurationWithoutABackendCall() {
+        val backend = RecordingBackend()
+        val overlay = overlay(backend)
+        assertFalse(overlay.update(overlay.spec).changed)
+
+        assertTrue(overlay.update(overlay.spec.copy(x = 24)).changed)
+        assertEquals(0, backend.updateCalls)
+
+        overlay.show()
+        assertEquals(24, backend.lastSuccessfulParams!!.x)
+    }
+
+    @Test fun allowOutsideBoundsAddsTheLayoutFlags() {
+        val backend = RecordingBackend()
+        val overlay = overlay(backend)
+        overlay.show()
+        val flags = WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+            WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR or
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+        assertEquals(0, backend.lastSuccessfulParams!!.flags and flags)
+
+        overlay.update(overlay.spec.copy(allowOutsideBounds = true))
+
+        assertEquals(flags, backend.lastSuccessfulParams!!.flags and flags)
+    }
+
+    @Test fun illegalArgumentWithoutTheNotAttachedMessageKeepsTheOverlayAttached() {
+        val backend = RecordingBackend(updateFailure = IllegalArgumentException("bad size"))
+        val overlay = overlay(backend)
+        overlay.show()
+
+        assertEquals(OverlayFailure.WINDOW_MANAGER_REJECTED, overlay.update(overlay.spec.copy(x = 8)).failure)
+        assertEquals(OverlayState.ATTACHED, overlay.state)
+    }
+
+    @Test fun hideAndDisposeReportWhetherTheyChangedTheHandle() {
+        val overlay = overlay(RecordingBackend())
+        assertFalse(overlay.hide().changed)
+        overlay.show()
+        assertTrue(overlay.hide().changed)
+        overlay.show()
+        assertTrue(overlay.dispose().changed)
+        assertFalse(overlay.dispose().changed)
+
+        assertTrue(overlay(RecordingBackend()).dispose().changed)
+    }
+
+    @Test fun everyMainThreadMemberRejectsABackgroundThread() {
+        val overlay = overlay(RecordingBackend())
+        overlay.show()
+        val spec = overlay.spec
+        mapOf<String, () -> Unit>(
+            "view" to { overlay.view },
+            "spec" to { overlay.spec },
+            "update" to { overlay.update(spec.copy(x = 8)) },
+            "hide" to { overlay.hide() },
+            "dispose" to { overlay.dispose() },
+        ).forEach { (name, call) ->
+            val thrown = AtomicReference<Throwable?>()
+            Thread { try { call() } catch (error: Throwable) { thrown.set(error) } }.apply { start(); join() }
+            assertTrue(name, thrown.get() is IllegalStateException)
+        }
+        assertEquals(spec, overlay.spec)
+        assertEquals(OverlayState.ATTACHED, overlay.state)
+    }
+
     private fun touch(view: View) {
         val down = android.view.MotionEvent.obtain(0, 0, android.view.MotionEvent.ACTION_DOWN, 1f, 1f, 0)
         view.dispatchTouchEvent(down)
