@@ -67,17 +67,17 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.annotation:annotation:1.10.0'
+    implementation 'androidx.annotation:annotation:1.11.0'
 
     // lintChecks runs the checks while developing core; lintPublish bundles lint.jar into the AAR.
     lintChecks project(':lint')
     lintPublish project(':lint')
 
     testImplementation 'junit:junit:4.13.2'
-    testImplementation "org.mockito:mockito-core:5.23.0"
-    testImplementation "org.robolectric:robolectric:4.16"
+    testImplementation "org.mockito:mockito-core:5.25.0"
+    testImplementation "org.robolectric:robolectric:4.17"
 
-    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.4.0'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.4.1'
     androidTestImplementation 'androidx.test:runner:1.7.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
 }
