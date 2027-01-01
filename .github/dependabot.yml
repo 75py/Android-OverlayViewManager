@@ -21,3 +21,8 @@ updates:
       libraries-major:
         patterns: ["*"]
         update-types: [major]
+    ignore:
+      # Robolectric 4.18 can't run tests on Android 6 (API 23), the oldest version this library supports.
+      # Remove this when minSdk becomes 24 or higher.
+      - dependency-name: org.robolectric:robolectric
+        versions: ["[4.18,)"]
