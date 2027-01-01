@@ -261,6 +261,29 @@ class PassThroughOpacityAdmissionTest {
         assertFalse(PassThroughOpacityRegistry.containsForTests(overlay))
     }
 
+    @Test fun touchableHandleIsNeitherCheckedNorCounted() {
+        MaximumObscuringOpacity.setForTests { 0.8f }
+        val first = handle(alpha = .6f)
+        assertTrue(first.show().isSuccess)
+
+        // A window that takes touches does not let them through, so its opacity does not matter.
+        val interactive = first.spec.copy(alpha = 1f, touchMode = OverlayTouchMode.INTERACTIVE)
+        assertTrue(first.update(interactive).isSuccess)
+
+        assertTrue(handle(alpha = .6f).show().isSuccess)
+    }
+
+    @Test fun externalDetachFreesTheBudget() {
+        MaximumObscuringOpacity.setForTests { 0.8f }
+        val backend = FailingHideBackend(IllegalArgumentException("View not attached"))
+        val first = handle(alpha = .6f, backend = backend)
+        assertTrue(first.show().isSuccess)
+
+        assertTrue(first.hide().isSuccess)
+
+        assertTrue(handle(alpha = .6f).show().isSuccess)
+    }
+
     private fun handle(alpha: Float, backend: OverlayWindowManager = RecordingBackend()): OverlayView<View> = OverlayView.create(
         View(RuntimeEnvironment.getApplication()),
         OverlayScope.APPLICATION,

@@ -8,6 +8,7 @@ import android.app.Activity
 import android.os.Build
 import android.view.View
 import android.view.WindowManager
+import android.widget.FrameLayout
 import com.nagopy.android.overlayviewmanager.internal.ActivityOverlayRegistry
 import com.nagopy.android.overlayviewmanager.internal.OverlayWindowManager
 import com.nagopy.android.overlayviewmanager.internal.PassThroughOpacityRegistry
@@ -243,6 +244,32 @@ class ActivityLifecycleCleanupTest {
 
         assertEquals(OverlayState.DISPOSED, attached.state)
         assertEquals(OverlayState.DISPOSED, configured.state)
+    }
+
+    @Test fun disposingTheLastHandleReleasesTheActivity() {
+        OverlayViewManager.init(RuntimeEnvironment.getApplication())
+        val activity = Robolectric.buildActivity(Activity::class.java).create().start().resume().get()
+        OverlayWindowManager.setActivityInstance(activity, RecordingBackend())
+        val manager = OverlayViewManager.getInstance()
+        val first = manager.newOverlayView(View(activity), activity)
+        val second = manager.newOverlayView(View(activity), activity)
+
+        first.dispose()
+        assertTrue(activityOverlayRegistryContains(activity))
+
+        second.dispose()
+        assertFalse(activityOverlayRegistryContains(activity))
+    }
+
+    @Test fun viewThatAlreadyHasAParentIsRejected() {
+        OverlayViewManager.init(RuntimeEnvironment.getApplication())
+        val activity = Robolectric.buildActivity(Activity::class.java).create().get()
+        val view = View(activity)
+        FrameLayout(activity).addView(view)
+
+        assertThrows(IllegalArgumentException::class.java) {
+            OverlayViewManager.getInstance().newOverlayView(view, activity)
+        }
     }
 
     @Test fun applicationScopedHandleIsUnaffectedByActivityDestruction() {

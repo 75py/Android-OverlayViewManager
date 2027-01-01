@@ -747,6 +747,45 @@ class DraggableOnTouchListenerTest {
         assertEquals(1, backend.hideCalls)
     }
 
+    @Test fun verticalMoveBeyondSlopStartsTheDrag() {
+        val view = PositionedView(100, 240, 24)
+        val overlay = OverlayView.create(
+            view, OverlayScope.ACTIVITY, RecordingBackend(), OverlaySpec(touchMode = OverlayTouchMode.DRAGGABLE),
+        )
+        overlay.show()
+        val slop = touchSlop(view)
+        dispatch(overlay, MotionEvent.ACTION_DOWN, 110f, 260f)
+
+        assertTrue(dispatch(overlay, MotionEvent.ACTION_MOVE, 110f, 260f + slop + 20))
+
+        assertEquals(100, overlay.spec.x)
+        assertEquals(216 + slop + 20, overlay.spec.y)
+    }
+
+    @Test fun longClickableViewDoesNotConsumeDownSoItsLongPressStillWorks() {
+        val view = PositionedView(100, 240, 24)
+        val overlay = OverlayView.create(
+            view, OverlayScope.ACTIVITY, RecordingBackend(), OverlaySpec(touchMode = OverlayTouchMode.DRAGGABLE),
+        )
+        overlay.show()
+        view.isClickable = false
+        view.isLongClickable = true
+
+        assertFalse(dispatch(overlay, MotionEvent.ACTION_DOWN, 110f, 260f))
+    }
+
+    @Test fun nonClickableViewConsumesATapToItsEnd() {
+        val view = PositionedView(100, 240, 24)
+        val overlay = OverlayView.create(
+            view, OverlayScope.ACTIVITY, RecordingBackend(), OverlaySpec(touchMode = OverlayTouchMode.DRAGGABLE),
+        )
+        overlay.show()
+        view.isClickable = false
+
+        assertTrue(dispatch(overlay, MotionEvent.ACTION_DOWN, 110f, 260f))
+        assertTrue(dispatch(overlay, MotionEvent.ACTION_UP, 110f, 260f))
+    }
+
     private fun touchSlop(view: View): Int = ViewConfiguration.get(view.context).scaledTouchSlop
 
     /**
