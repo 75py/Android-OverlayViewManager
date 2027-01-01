@@ -10,7 +10,6 @@ A library for overlay views on Android, published through JitPack. Apps that oth
 - **Replace Java with Kotlin only where it helps the work at hand.** Keep a conversion apart from a change of behavior.
 - **Code comments, KDoc, documents and comments in build files are in English.**
 - **GitHub Actions are pinned to a commit hash**, with the version in a comment. Keep that for new ones.
-- **This repository is public.** Call the maintainer 75py. Leave out other personal names, email addresses, and the names and contents of private repositories, also in commits and pull requests.
 
 ## Good to know
 
@@ -35,10 +34,9 @@ Run what fits the change. A change to documents alone needs no Gradle run. A cha
 
 ## Commits and pull requests
 
-- Do the work yourself. Start subagents only when 75py asks for them.
-- Commit subjects are short English imperatives. Titles and bodies of pull requests are in English. Replies to 75py are in Japanese.
+- Commit subjects are short English imperatives. Titles and bodies of pull requests are in English.
 - In the body, say what changes for apps that use the library, what you checked and how, and what nobody has checked yet. For a visible change, add pictures or a recording.
-- Finish the work up to a pull request that is ready to read, without asking about steps that can be undone. Merging and creating the tag of a release are up to 75py. JitPack serves a tag as soon as someone asks for it, so a tag is a release.
+- JitPack serves a tag as soon as someone asks for it, so a tag is a release. Do not create one as part of a change.
 
 ## Code Review Rules
 
