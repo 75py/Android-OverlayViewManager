@@ -2,81 +2,172 @@ KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
 yes: standard output: Broken pipe
 Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
 Auto-selecting single ABI x86_64
-01-02 15:21:47.277  4521  4521 D adb     : auth.cpp:62 generate_key(/home/runner/.android/adbkey)...
+01-02 15:45:11.200  4866  4866 D adb     : auth.cpp:62 generate_key(/home/runner/.android/adbkey)...
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
 Service package: found
-/home/runner/.emulator_console_auth_token: 1 file pushed, 0 skipped. 0.2 MB/s (16 bytes in 0.000s)
-Performing Streamed Install
-Success
-BEFORE None
-ON  0 [[0.36, ["0", "Battery Saver is currently: OFF", null]]]
-OFF 0 [[0.21, ["0", "Battery Saver is currently: OFF", null]]]
-BEFORE None
-ON  1 [[0.66, ["1", "Battery Saver is currently: ON", null]]]
-OFF 1 [[0.45, ["0", "Battery Saver is currently: OFF", null]]]
-BEFORE None
-ON  2 [[0.53, ["1", "Battery Saver is currently: ON", null]]]
-OFF 2 [[0.26, ["0", "Battery Saver is currently: OFF", null]]]
-BEFORE None
-ON  3 [[0.31, ["1", "Battery Saver is currently: ON", null]]]
-OFF 3 [[0.2, ["0", "Battery Saver is currently: OFF", null]]]
-BEFORE None
-ON  4 [[0.24, ["1", "Battery Saver is currently: ON", null]]]
-OFF 4 [[0.32, ["0", "Battery Saver is currently: OFF", null]]]
-BROADCAST  idx: 0
-      DELIVERED scheduled +1ms terminal 0 (-1) #2: BroadcastFilter{7bc4d7b 10199/u-1 ReceiverList{cc5210a 1163 com.android.systemui/10199/u-1 remote:7cbdd75}}
-        reason: assuming delivered
-        queue idx: 0
-    Historical Broadcast #5:
-      BroadcastRecord{b72720b android.os.action.POWER_SAVE_MODE_CHANGED/u-1/0x1081} to user -1
-      Intent { act=android.os.action.POWER_SAVE_MODE_CHANGED flg=0x40000010 xflg=0x4 }
-      caller=android 652:system/1000 pid=652 uid=1000 realCallingUid=1000
-      enqueueClockTime=2027-01-02 15:25:09.000 dispatchClockTime=2027-01-02 15:25:09.001
-      dispatchTime=-15s27ms (+1ms since enq) finishTime=-14s527ms (+500ms since disp)
-      nextReceiver=14
-      terminalCount=14
-      DELIVERED scheduled +1ms terminal 0 (-1) #0: BroadcastFilter{e4d6a8f 1000/u-1 ReceiverList{52af5ee 652 system/1000/u-1 local:32a2769}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +1ms terminal 0 (-1) #1: BroadcastFilter{ad5ffa0 1000/u0 ReceiverList{f2d60a3 652 system/1000/u0 local:df67d2}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +1ms terminal 0 (-1) #2: BroadcastFilter{2ff9e38 1000/u0 ReceiverList{8067a9b 652 system/1000/u0 local:d954eaa}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +1ms terminal 0 (-1) #3: BroadcastFilter{431699f 10199/u0 ReceiverList{5d2473e 1163 com.android.systemui/10199/u0 remote:fa1abf9}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +1ms terminal 0 (-1) #4: BroadcastFilter{b299fdf 1001/u0 ReceiverList{3cc6e7e 1327 com.android.phone/1001/u0 remote:29ae839}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +1ms terminal 0 (-1) #5: BroadcastFilter{f2636b8 10199/u-1 ReceiverList{5be251b 1163 com.android.systemui/10199/u-1 remote:70f132a}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +501ms terminal 0 (-1) #6: BroadcastFilter{53f9a20 10149/u0 ReceiverList{22ad523 1974 com.google.android.as/10149/u0 remote:94fde52}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +501ms terminal 0 (-1) #7: BroadcastFilter{686ac83 10209/u0 ReceiverList{4a0f732 14750 com.google.android.gms/10209/u0 remote:206133d}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +501ms terminal 0 (-1) #8: BroadcastFilter{47df449 10209/u0 ReceiverList{8290a50 14750 com.google.android.gms/10209/u0 remote:4f02813}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +501ms terminal 0 (-1) #9: BroadcastFilter{6f7e3 10209/u0 ReceiverList{1cfd412 14750 com.google.android.gms/10209/u0 remote:824d79d}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +501ms terminal 0 (-1) #10: BroadcastFilter{cca687d 10209/u0 ReceiverList{e929ed4 14750 com.google.android.gms/10209/u0 remote:350ec27}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +501ms terminal 0 (-1) #11: BroadcastFilter{be4d440 10209/u0 ReceiverList{ed623c3 14750 com.google.android.gms/10209/u0 remote:bb2c372}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +501ms terminal 0 (-1) #12: BroadcastFilter{2a3a482 10209/u0 ReceiverList{cfce3cd 14750 com.google.android.gms/10209/u0 remote:67fb564}}
-        reason: assuming delivered
-        queue idx: 0
-      DELIVERED scheduled +501ms terminal 0 (-1) #13: BroadcastFilter{9319b73 10209/u0 ReceiverList{6d78be2 14750 com.google.android.gms/10209/u0 remote:f3c4cad}}
-        reason: assuming delivered
-        queue idx: 0
-    Historical Broadcast #6:
-      BroadcastRecord{7f5518a android.intent.action.CONFIGURATION_CHANGED/u-1
+/home/runner/.emulator_console_auth_token: 1 file pushed, 0 skipped. 0.1 MB/s (16 bytes in 0.000s)
+OK
+> Task :app:mergeFossAcceptanceArtProfile UP-TO-DATE
+> Task :app:mergeFossAcceptanceGlobalSynthetics UP-TO-DATE
+> Task :app:compileFossAcceptanceArtProfile UP-TO-DATE
+> Task :app:licenseeAndroidFossAcceptance UP-TO-DATE
+> Task :app:copyFossAcceptanceLicenseeReportToAssets UP-TO-DATE
+> Task :app:generateFossAcceptanceAssets UP-TO-DATE
+> Task :app:mergeFossAcceptanceAssets UP-TO-DATE
+> Task :app:compressFossAcceptanceAssets UP-TO-DATE
+> Task :app:extractFossAcceptanceVersionControlInfo UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:generateFossAcceptanceLintVitalReportModel UP-TO-DATE
+> Task :app:lintVitalAnalyzeFossAcceptance UP-TO-DATE
+> Task :app:lintVitalReportFossAcceptance UP-TO-DATE
+> Task :app:lintVitalFossAcceptance
+> Task :app:compressFossAcceptanceJavaRes UP-TO-DATE
+> Task :app:mergeFossAcceptanceJavaResource UP-TO-DATE
+> Task :app:optimizeFossAcceptanceResources UP-TO-DATE
+> Task :app:mergeFossAcceptanceJniLibFolders UP-TO-DATE
+> Task :app:mergeFossAcceptanceNativeLibs NO-SOURCE
+> Task :app:stripFossAcceptanceDebugSymbols NO-SOURCE
+> Task :app:validateSigningFossAcceptance UP-TO-DATE
+> Task :app:writeFossAcceptanceAppMetadata UP-TO-DATE
+> Task :app:writeFossAcceptanceSigningConfigVersions UP-TO-DATE
+> Task :app:packageFossAcceptance
+> Task :app:createFossAcceptanceApkListingFileRedirect UP-TO-DATE
+
+> Task :acceptance:connectedFossAcceptanceAndroidTest
+Running tests on devices: acceptance(AVD) - 17
+
+[Incubating] Problems report is available at: file:///home/runner/work/Android-OverlayViewManager/Android-OverlayViewManager/obb/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 57s
+83 actionable tasks: 5 executed, 78 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
+01-02 15:47:17.247  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4c5e8b-4fb1adea13304a190d4abf12326cf60c,silkpopup
+01-02 15:47:26.861  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:47:28.393  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:47:29.100  4112  4156 I DIAG    : 0 before Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424)
+01-02 15:47:29.400  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:47:29.545  1111  1320 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=0), batteryScale=EventData(value=100), batteryLevel=EventData(value=50), chargingStatus=EventData(value=0), maxChargingCurrent=EventData(value=5000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-02 15:47:30.339  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:47:30.355  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,FLAVOR_DPI=XXHDPI,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=false,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_dark_base.binarypb:gm3-dark-ff0d0e12-ffb8c6ee-5be2e34516ee3c0bff13ab9e5afcc363,silkpopup
+01-02 15:47:30.762  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:47:30.882  4112  4156 I DIAG    : 0 on 599 ms Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424) low_power=1
+01-02 15:47:32.026  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:47:32.273  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:47:33.136  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:47:33.159  4112  4156 I DIAG    : 0 on 2876 ms null low_power=1
+01-02 15:47:33.710  4112  4156 I DIAG    : 0 on 3427 ms Bar(top=152, left=0, width=540, thickness=6, screenWidth=1080, screenHeight=2424) low_power=1
+01-02 15:47:34.257  1111  1111 I BatterySaverAutoDisableController: updateAutoDisableLevel: chargeLimit=false, currentLevel=90, targetLevel=90
+01-02 15:47:45.458  4112  4156 D UiDevice: Taking screenshot (scale=0.500000, quality=90) and storing at /sdcard/Android/media/com.nagopy.android.overlaybatterybar.acceptance/additional_test_output/barStaysVisibleInBatterySaver-01-battery-saver.png.
+01-02 15:47:46.776  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:47:46.891  4112  4156 I DIAG    : 0 off 16607 ms Bar(top=152, left=0, width=540, thickness=6, screenWidth=1080, screenHeight=2424) low_power=0
+01-02 15:47:47.434  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4c5e8b-4fb1adea13304a190d4abf12326cf60c,silkpopup
+01-02 15:47:47.553  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:47:47.886  4112  4156 I DIAG    : 0 off 17603 ms Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424) low_power=0
+01-02 15:47:48.584  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:47:48.776  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:47:49.038  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:47:53.169  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:47:53.954  1111  1322 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=1), batteryScale=EventData(value=100), batteryLevel=EventData(value=50), chargingStatus=EventData(value=0), maxChargingCurrent=EventData(value=5000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-02 15:47:56.129  4112  4156 I DIAG    : 1 before Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424)
+01-02 15:47:56.208  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:47:56.337  1111  1321 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=0), batteryScale=EventData(value=100), batteryLevel=EventData(value=50), chargingStatus=EventData(value=0), maxChargingCurrent=EventData(value=5000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-02 15:47:57.491  4112  4156 I DIAG    : 1 on 211 ms Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424) low_power=1
+01-02 15:47:57.838  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:47:58.235  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,FLAVOR_DPI=XXHDPI,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=false,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_dark_base.binarypb:gm3-dark-ff0d0e12-ffb8c6ee-5be2e34516ee3c0bff13ab9e5afcc363,silkpopup
+01-02 15:47:58.526  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:47:59.153  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:47:59.268  4112  4156 I DIAG    : 1 on 1988 ms Bar(top=152, left=0, width=540, thickness=6, screenWidth=1080, screenHeight=2424) low_power=1
+01-02 15:47:59.350  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:47:59.509  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:09.723  4112  4156 I DIAG    : 1 off 12443 ms Bar(top=152, left=0, width=540, thickness=6, screenWidth=1080, screenHeight=2424) low_power=0
+01-02 15:48:09.883  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4c5e8b-4fb1adea13304a190d4abf12326cf60c,silkpopup
+01-02 15:48:09.912  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:09.994  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:10.796  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:11.010  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:11.284  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:12.837  4112  4156 I DIAG    : 1 off 15557 ms Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424) low_power=0
+01-02 15:48:15.578  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:15.673  1111  1322 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=1), batteryScale=EventData(value=100), batteryLevel=EventData(value=50), chargingStatus=EventData(value=0), maxChargingCurrent=EventData(value=5000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-02 15:48:18.541  4112  4156 I DIAG    : 2 before Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424)
+01-02 15:48:18.750  1111  1322 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=0), batteryScale=EventData(value=100), batteryLevel=EventData(value=50), chargingStatus=EventData(value=0), maxChargingCurrent=EventData(value=5000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-02 15:48:18.795  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:19.380  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:19.961  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=false,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_dark_base.binarypb:gm3-dark-ff0d0e12-ffb8c6ee-5be2e34516ee3c0bff13ab9e5afcc363,silkpopup
+01-02 15:48:20.089  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:20.914  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:21.006  4112  4156 I DIAG    : 2 on 1075 ms Bar(top=152, left=0, width=540, thickness=6, screenWidth=1080, screenHeight=2424) low_power=1
+01-02 15:48:21.051  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:21.387  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:21.620  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=false,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_dark_base.binarypb:gm3-dark-ff0d0e12-ffb8c6ee-5be2e34516ee3c0bff13ab9e5afcc363,silkpopup
+01-02 15:48:31.993  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:32.343  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4c5e8b-4fb1adea13304a190d4abf12326cf60c,silkpopup
+01-02 15:48:32.530  4112  4156 I DIAG    : 2 off 12599 ms Bar(top=152, left=0, width=540, thickness=6, screenWidth=1080, screenHeight=2424) low_power=0
+01-02 15:48:32.601  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:33.274  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:33.311  4112  4156 I DIAG    : 2 off 13380 ms Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424) low_power=0
+01-02 15:48:33.477  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:33.812  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:38.126  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:38.168  1111  1323 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=1), batteryScale=EventData(value=100), batteryLevel=EventData(value=50), chargingStatus=EventData(value=0), maxChargingCurrent=EventData(value=5000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-02 15:48:41.117  4112  4156 I DIAG    : 3 before Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424)
+01-02 15:48:41.201  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:41.236  1111  1321 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=0), batteryScale=EventData(value=100), batteryLevel=EventData(value=50), chargingStatus=EventData(value=0), maxChargingCurrent=EventData(value=5000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-02 15:48:41.442  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=false,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_dark_base.binarypb:gm3-dark-ff0d0e12-ffb8c6ee-5be2e34516ee3c0bff13ab9e5afcc363,silkpopup
+01-02 15:48:41.694  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:41.757  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:42.573  4112  4156 I DIAG    : 3 on 785 ms Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424) low_power=1
+01-02 15:48:42.573  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:42.740  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:43.041  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:48:43.915  4112  4156 I DIAG    : 3 on 2127 ms Bar(top=152, left=0, width=540, thickness=6, screenWidth=1080, screenHeight=2424) low_power=1
+01-02 15:48:54.154  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4c5e8b-4fb1adea13304a190d4abf12326cf60c,silkpopup
+01-02 15:48:54.231  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:54.309  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:54.782  4112  4156 I DIAG    : 3 off 12994 ms Bar(top=152, left=0, width=540, thickness=6, screenWidth=1080, screenHeight=2424) low_power=0
+01-02 15:48:55.296  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:55.419  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:55.681  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:48:57.150  4112  4156 I DIAG    : 3 off 15362 ms Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424) low_power=0
+01-02 15:48:57.621  1381  1398 D SliceBuilder: Creating slice for: com.android.settings.fuelgauge.batterysaver.BatterySaverButtonPreferenceController
+01-02 15:48:57.663  1381  1717 D SliceBuilder: Creating slice for: com.android.settings.fuelgauge.batterysaver.BatterySaverButtonPreferenceController
+01-02 15:49:00.074  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:49:00.146  1111  1323 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=1), batteryScale=EventData(value=100), batteryLevel=EventData(value=50), chargingStatus=EventData(value=0), maxChargingCurrent=EventData(value=5000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-02 15:49:03.035  4112  4156 I DIAG    : 4 before Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424)
+01-02 15:49:03.640  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:49:03.956  1111  1323 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=0), batteryScale=EventData(value=100), batteryLevel=EventData(value=50), chargingStatus=EventData(value=0), maxChargingCurrent=EventData(value=5000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-02 15:49:04.454  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=false,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_dark_base.binarypb:gm3-dark-ff0d0e12-ffb8c6ee-5be2e34516ee3c0bff13ab9e5afcc363,silkpopup
+01-02 15:49:04.475  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:49:04.593  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:49:05.445  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:49:05.480  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:49:05.504  4112  4156 I DIAG    : 4 on 655 ms Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424) low_power=1
+01-02 15:49:05.813  4672  4672 I DIAG    : app: saver=true BatteryBarPositionAndWidth(position=0, width=540, lowBatteryRemaining=null)
+01-02 15:49:07.548  4112  4156 I DIAG    : 4 on 2699 ms Bar(top=152, left=0, width=540, thickness=6, screenWidth=1080, screenHeight=2424) low_power=1
+01-02 15:49:16.969  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:49:17.375  1791  1791 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_WIDTH_CATEGORY=NORMAL,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=6.4503284,POPUP,SCREEN_SHORTEST_WIDTH=443,SCREEN_SHORTEST_WIDTH_NO_SCALE=443,SW400DP,XXHDPI,bottom4dp,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4c5e8b-4fb1adea13304a190d4abf12326cf60c,silkpopup
+01-02 15:49:17.479  4112  4156 I DIAG    : 4 off 12630 ms Bar(top=152, left=0, width=540, thickness=6, screenWidth=1080, screenHeight=2424) low_power=0
+01-02 15:49:17.653  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:49:17.763  4112  4156 I DIAG    : 4 off 12914 ms Bar(top=0, left=115, width=425, thickness=6, screenWidth=1080, screenHeight=2424) low_power=0
+01-02 15:49:18.313  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:49:18.410  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:49:18.648  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:49:23.177  4672  4672 I DIAG    : app: saver=false BatteryBarPositionAndWidth(position=115, width=425, lowBatteryRemaining=null)
+01-02 15:49:23.218  1111  1320 D SystemEventDataSource: updatedEventData: SystemEventData(intentAction=android.intent.action.BATTERY_CHANGED, plugged=EventData(value=1), batteryScale=EventData(value=100), batteryLevel=EventData(value=50), chargingStatus=EventData(value=0), maxChargingCurrent=EventData(value=5000000), maxChargingVoltage=EventData(value=5000000), batteryStatus=EventData(value=2), halEventData=HalEventData(dockDefendStatus=EventData(value=-3), tempDefendEventData=EventData(value=false), dwellDefendEventData=EventData(value=false)), settingsEventData=SettingsEventData(dockDefenderBypass=EventData(value=0), chargingLimitSettings=EventData(value=0), dndState=EventData(value=false), airplaneState=EventData(value=false)), frameworkApiEventData=FrameworkApiEventData(batterySaverState=EventData(value=false), extremeBatterySaverState=EventData(value=false)))
+01-02 15:49:23.377  1111  1111 I BatterySaverAutoDisableController: updateAutoDisableLevel: chargeLimit=false, currentLevel=90, targetLevel=90
+01-02 15:49:23.386  7730  7730 W BatterySaverPhenotype: onCommitFinishedBatterySaver configuration:
+01-02 15:49:23.386  7730  7730 W BatterySaverPhenotype: 	isSchedulerOverrideEnabled: true
+01-02 15:49:23.386  7730  7730 W BatterySaverPhenotype: 	isSchedulerDefaultOnEnabled: false
+01-02 15:49:23.386  7730  7730 W BatterySaverPhenotype: 	isFlipendoConditionChecked:true
+01-02 15:49:28.231  4112  4156 D UiDevice: Taking screenshot (scale=0.500000, quality=90) and storing at /sdcard/Android/media/com.nagopy.android.overlaybatterybar.acceptance/additional_test_output/barStaysVisibleInBatterySaver-02-battery-saver-off.png.
+01-02 15:49:29.187  4112  4156 I TestRunner: finished: barStaysVisibleInBatterySaver(com.nagopy.android.overlaybatterybar.acceptance.AcceptanceTest)
+01-02 15:49:29.390   646   646 D BatterySaverPolicy: accessibility changed to false, updating policy.
+01-02 15:49:30.074  2001  2001 I adbd    : adbd service requested 'shell,v2,raw:test -d /sdcard/Android/media/com.nagopy.android.overlaybatterybar.acceptance/additional_test_output/barStaysVisibleInBatterySaver-01-battery-saver.png'
+01-02 15:49:30.148  2001  2001 I adbd    : adbd service requested 'shell,v2,raw:test -d /sdcard/Android/media/com.nagopy.android.overlaybatterybar.acceptance/additional_test_output/barStaysVisibleInBatterySaver-02-battery-saver-off.png'
