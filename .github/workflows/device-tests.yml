@@ -1,0 +1,71 @@
+# Runs the tests in src/androidTest of the library and the sample app on an emulator. They look at real overlays.
+name: Device tests
+
+on:
+  pull_request:
+    paths:
+      - core/**
+      - sample/**
+      - gradle/**
+      - '*.gradle'
+      - .github/workflows/device-tests.yml
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: device-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  device-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['24', '37.0']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Build
+        run: ./gradlew :core:assembleDebugAndroidTest :sample:assembleDebug :sample:assembleDebugAndroidTest --console=plain
+      - name: Run the tests
+        uses: 75py/android-acceptance/emulator@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
+        with:
+          android-api: ${{ matrix.api }}
+          run: ./gradlew :core:connectedDebugAndroidTest :sample:connectedDebugAndroidTest --continue --console=plain
+      # Gradle does not name the tests that failed, and it also succeeds when it finds no tests at all.
+      - name: Count the tests and name those that failed
+        if: ${{ !cancelled() }}
+        run: |
+          shopt -s globstar
+          python3 - **/build/outputs/androidTest-results/connected/**/TEST-*.xml <<'EOF'
+          import sys
+          import xml.etree.ElementTree as ElementTree
+          ran = 0
+          for file in sys.argv[1:]:
+              cases = [c for c in ElementTree.parse(file).iter("testcase") if c.find("skipped") is None]
+              print(len(cases), "tests in", file)
+              ran += len(cases)
+              for case in cases:
+                  for failure in case.findall("failure") + case.findall("error"):
+                      print("FAILED", case.get("classname"), case.get("name"), (failure.text or "").split("\n")[0][:300])
+          sys.exit(0 if ran else "No test ran")
+          EOF
+      - name: Keep the reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: device-tests-${{ matrix.api }}
+          path: '**/build/reports/androidTests/'
+          retention-days: 7
