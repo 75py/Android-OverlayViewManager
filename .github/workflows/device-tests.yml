@@ -37,10 +37,11 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
+      - uses: 75py/android-acceptance/libraries@6079e2638706c18136020bdaa47dc26d95a83928 # main
       - name: Build
         run: ./gradlew :core:assembleDebugAndroidTest :sample:assembleDebug :sample:assembleDebugAndroidTest --console=plain
       - name: Run the tests
-        uses: 75py/android-acceptance/emulator@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
+        uses: 75py/android-acceptance/emulator@6079e2638706c18136020bdaa47dc26d95a83928 # main
         with:
           android-api: ${{ matrix.api }}
           run: ./gradlew :core:connectedDebugAndroidTest :sample:connectedDebugAndroidTest --continue --console=plain
