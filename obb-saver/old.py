@@ -13,12 +13,13 @@ def frame():
         if P in s and re.search(r"APPLICATION_OVERLAY|ty=(2038|2006|SYSTEM_OVERLAY)", s):
             m = re.search(r"(?:mFrame|[^a-zA-Z]frame)=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", s)
             if m: return list(map(int, m.groups()))
+            print("NO FRAME", s[:1500])
 def saver(on):
     for _ in range(20):
         sh(f"settings put global low_power {int(on)}" if API < "26" else f"cmd power set-mode {int(on)}"); time.sleep(.5)
         if (sh("settings get global low_power").strip() == "1") == on: return
     raise SystemExit("battery saver does not change")
-def look(extra): print(sh(f"am start -W -n {P}/{C}.LookActivity -f 0x10008000 {extra}").strip().splitlines()[-3:]); time.sleep(2)
+def look(extra): print(sh(f"am start -n {P}/{C}.LookActivity -f 0x10008000 {extra}").strip().splitlines()[-3:]); time.sleep(4)  # -W never returns on old Android for a screen that closes at once
 rows = []
 def record(name):
     time.sleep(3); im = shot(); im.save(f"{OUT}/{name}.png"); f = frame(); w = im.size[0]
@@ -46,7 +47,7 @@ def main():
     last = None; log = []
     for n, t in enumerate(times, 1):
         im = Image.open(f"/tmp/f{n:05d}.png").convert("RGB"); w, h = im.size
-        ys = [y for y in range(0, 190) if (lambda c: c[0] > 60 and c[1] < 40 and c[2] < 40 and c[0] < 200)(im.getpixel((w - 60, y)))]  # the dark red part, which looks like no status bar
+        ys = [y for y in range(0, 190) if (lambda c: c[0] > 60 and c[1] < 75 and c[2] < 75 and c[0] < 200)(im.getpixel((w - 60, y)))]  # the dark red part, which looks like no status bar
         state = dict(dark_red_rows=[ys[0], ys[-1]] if ys else None, status=im.getpixel((w // 2, 40)))
         key = (str(state["dark_red_rows"]), tuple(v // 24 for v in state["status"]))
         if key != last: log.append(dict(t=t, **state)); last = key; im.save(f"{OUT}/video-{len(log):02d}.png")
