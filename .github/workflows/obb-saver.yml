@@ -21,9 +21,9 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: '17' }
       - run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg python3-pil > /dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg python3-pil >/dev/null 2>&1; which ffmpeg; python3 -c 'import PIL'
           cd obb; git apply ../obb-saver/look.patch
-          mkdir -p ~/.gradle/init.d; sed -n "/init.d\/maven-central-copy.gradle/,/^          EOF/p" .github/workflows/break-check.yml | sed '1d;$d;s/^          //' > ~/.gradle/init.d/copy.gradle
+          mkdir -p ~/.gradle/init.d; cp ../obb-saver/copy.gradle ~/.gradle/init.d/
           ./gradlew :app:assembleFossAcceptance --console=plain -q; cp app/build/outputs/apk/foss/acceptance/app-foss-acceptance.apk ../apk.apk
           # Android 8.1 has Google's image only for 32 bits.
           sed -i 's/if \[ "$level" -lt 26 \]; then/if [ "$level" -lt 26 ] || [ "$level" = 27 ]; then/' ../aa/scripts/run-on-emulator.sh

@@ -1,0 +1,6 @@
+def copy = 'https://maven-central.storage-download.googleapis.com/maven2/'
+beforeSettings { settings ->
+  settings.pluginManagement.repositories { google(); maven { url = copy }; gradlePluginPortal() }
+  settings.dependencyResolutionManagement.repositories { google(); maven { url = copy } }
+}
+allprojects { buildscript.repositories { google(); maven { url = copy } } }
