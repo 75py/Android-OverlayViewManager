@@ -10,7 +10,7 @@ on:
       - '*.gradle'
       - .github/workflows/device-tests.yml
   push:
-    branches: [main, claude/project-thread-16tu48]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -40,12 +40,13 @@ jobs:
       - name: Build
         run: ./gradlew :core:assembleDebugAndroidTest :sample:assembleDebug :sample:assembleDebugAndroidTest --console=plain
       - name: Run the tests
-        uses: 75py/android-acceptance/emulator@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
+        uses: 75py/android-acceptance/emulator@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
         with:
           android-api: ${{ matrix.api }}
           run: ./gradlew :core:connectedDebugAndroidTest :sample:connectedDebugAndroidTest --continue --console=plain
-      # Gradle also succeeds when it finds no tests at all.
-      - name: Count the tests
+      # Gradle does not name the tests that failed, and it also succeeds when it finds no tests at all.
+      - name: Count the tests and name those that failed
+        if: ${{ !cancelled() }}
         run: |
           shopt -s globstar
           python3 - **/build/outputs/androidTest-results/connected/**/TEST-*.xml <<'EOF'
@@ -56,6 +57,9 @@ jobs:
               cases = [c for c in ElementTree.parse(file).iter("testcase") if c.find("skipped") is None]
               print(len(cases), "tests in", file)
               ran += len(cases)
+              for case in cases:
+                  for failure in case.findall("failure") + case.findall("error"):
+                      print("FAILED", case.get("classname"), case.get("name"), (failure.text or "").split("\n")[0][:300])
           sys.exit(0 if ran else "No test ran")
           EOF
       - name: Keep the reports
