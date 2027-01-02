@@ -1,0 +1,36 @@
+name: Overlay Battery Bar in battery saver
+on:
+  push:
+    branches: [claude/project-thread-ui9mnh]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['24', '26', '27']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: 75py/Android-OverlayBatteryBar, ref: df14dd8fd9ba0ca0f4e162479cbd86845834fc65, path: obb, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: 75py/android-acceptance, ref: 4618cdf2ade71761b01786a123dccfcd76d9153a, path: aa, persist-credentials: false }
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: { distribution: temurin, java-version: '17' }
+      - run: |
+          sudo apt-get install -y -qq ffmpeg python3-pil > /dev/null
+          cd obb; git apply ../obb-saver/look.patch
+          mkdir -p ~/.gradle/init.d; sed -n "/init.d\/maven-central-copy.gradle/,/^          EOF/p" .github/workflows/break-check.yml | sed '1d;$d;s/^          //' > ~/.gradle/init.d/copy.gradle
+          ./gradlew :app:assembleFossAcceptance --console=plain -q; cp app/build/outputs/apk/foss/acceptance/app-foss-acceptance.apk ../apk.apk
+          # Android 8.1 has Google's image only for 32 bits.
+          sed -i 's/if \[ "$level" -lt 26 \]; then/if [ "$level" -lt 26 ] || [ "$level" = 27 ]; then/' ../aa/scripts/run-on-emulator.sh
+      - run: ANDROID_API=${{ matrix.api }} aa/scripts/run-on-emulator.sh timeout 900 python3 -u obb-saver/old.py ${{ matrix.api }} 2>&1 | tee log.txt
+      - if: always()
+        run: |
+          mkdir -p "obb-saver/results/${{ matrix.api }}"; cp log.txt "obb-saver/results/${{ matrix.api }}/" || true
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add obb-saver; git commit -qm "TEMPORARY: results on ${{ matrix.api }}"
+          for _ in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 3; done

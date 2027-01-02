@@ -1,0 +1,63 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 5d8178e..30e56a5 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -1,6 +1,7 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     package="com.nagopy.android.overlaybatterybar">
+ 
++    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+@@ -15,6 +16,7 @@
+         android:supportsRtl="true"
+         android:theme="@style/AppTheme">
+ 
++        <activity android:name=".LookActivity" android:exported="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+         <activity android:name=".MainActivity"
+             android:exported="true">
+             <intent-filter>
+diff --git a/app/src/main/java/com/nagopy/android/overlaybatterybar/LookActivity.kt b/app/src/main/java/com/nagopy/android/overlaybatterybar/LookActivity.kt
+new file mode 100644
+index 0000000..74f9b13
+--- /dev/null
++++ b/app/src/main/java/com/nagopy/android/overlaybatterybar/LookActivity.kt
+@@ -0,0 +1,37 @@
++package com.nagopy.android.overlaybatterybar
++
++import android.app.Activity
++import android.app.WallpaperManager
++import android.content.Intent
++import android.graphics.Bitmap
++import android.graphics.Color
++import android.os.Build
++import android.os.Bundle
++import android.view.View
++import android.view.WindowInsetsController
++
++/** Only for looking at the bar on an emulator. Never part of the app. */
++class LookActivity : Activity() {
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        if (intent.hasExtra("limit")) {
++            getSharedPreferences(packageName + "_preferences", MODE_PRIVATE).edit()
++                .putBoolean("isBatteryBarEnabled", true)
++                .putBoolean("showOnStatusBar", !intent.getBooleanExtra("below", false))
++                .putInt("batteryBarWidth", intent.getIntExtra("thick", 6)).putInt("lowBatteryLimit", intent.getIntExtra("limit", 0)).commit()
++            androidx.core.content.ContextCompat.startForegroundService(this, Intent(this, MainService::class.java))
++        }
++        if (intent.hasExtra("wallpaper")) {
++            val b = Bitmap.createBitmap(1080, 2424, Bitmap.Config.ARGB_8888)
++            b.eraseColor(Color.parseColor(intent.getStringExtra("wallpaper")))
++            WallpaperManager.getInstance(this).setBitmap(b)
++        }
++        val page = intent.getStringExtra("page")
++        if (page == null) { finish(); return }
++        setContentView(View(this).apply { setBackgroundColor(Color.parseColor(page)) })
++        if (Build.VERSION.SDK_INT >= 30) {
++            val light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
++            window.insetsController?.setSystemBarsAppearance(if (Color.parseColor(page) == Color.WHITE) light else 0, light)
++        }
++    }
++}
