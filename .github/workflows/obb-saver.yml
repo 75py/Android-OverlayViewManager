@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: '17' }
       - run: |
-          sudo apt-get install -y -qq ffmpeg python3-pil > /dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg python3-pil > /dev/null
           cd obb; git apply ../obb-saver/look.patch
           mkdir -p ~/.gradle/init.d; sed -n "/init.d\/maven-central-copy.gradle/,/^          EOF/p" .github/workflows/break-check.yml | sed '1d;$d;s/^          //' > ~/.gradle/init.d/copy.gradle
           ./gradlew :app:assembleFossAcceptance --console=plain -q; cp app/build/outputs/apk/foss/acceptance/app-foss-acceptance.apk ../apk.apk
