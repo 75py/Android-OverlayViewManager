@@ -51,6 +51,7 @@ jobs:
         run: |
           shopt -s globstar
           python3 - **/build/outputs/androidTest-results/connected/**/TEST-*.xml <<'EOF'
+          import pathlib
           import sys
           import xml.etree.ElementTree as ElementTree
           ran = 0
@@ -61,6 +62,9 @@ jobs:
               for case in cases:
                   for failure in case.findall("failure") + case.findall("error"):
                       print("FAILED", case.get("classname"), case.get("name"), (failure.text or "").split("\n")[0][:300])
+                      # Such as the touches that the view got. The reports cannot be read without downloading them.
+                      for log in pathlib.Path(".").glob(f"**/logcat-{case.get('classname')}-{case.get('name')}.txt"):
+                          print(*log.read_text(errors="replace").splitlines()[-150:], sep="\n")
           sys.exit(0 if ran else "No test ran")
           EOF
       - name: Keep the reports
