@@ -22,12 +22,12 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg python3-pil >/dev/null 2>&1; which ffmpeg; python3 -c 'import PIL'
-          cd obb; git apply ../obb-saver/look.patch; sed -i 's/Build.VERSION.SDK_INT >= Build.VERSION_CODES.P || //' app/src/main/java/com/nagopy/android/overlaybatterybar/BatteryBarDelegate.kt; git diff --stat
+          python3 obb-saver/diag.py; cd obb; git diff --stat
           mkdir -p ~/.gradle/init.d; cp ../obb-saver/copy.gradle ~/.gradle/init.d/
-          ./gradlew :app:assembleFossAcceptance --console=plain -q; cp app/build/outputs/apk/foss/acceptance/app-foss-acceptance.apk ../apk.apk
+          ./gradlew :app:assembleFossAcceptance :acceptance:assembleFossAcceptance --console=plain -q
           # Android 8.1 has Google's image only for 32 bits.
           sed -i 's/if \[ "$level" -lt 26 \]; then/if [ "$level" -lt 26 ] || [ "$level" = 27 ]; then/' ../aa/scripts/run-on-emulator.sh
-      - run: aa/scripts/run-on-emulator.sh timeout 900 python3 -u obb-saver/delay.py 2>&1 | tee log.txt
+      - run: aa/scripts/run-on-emulator.sh bash obb-saver/diag.sh 2>&1 | tee log.txt
       - if: always()
         run: |
           mkdir -p "obb-saver/results/${{ matrix.api }}"; cp log.txt "obb-saver/results/${{ matrix.api }}/" || true
