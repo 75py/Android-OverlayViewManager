@@ -26,11 +26,13 @@ JDK 17 and Android SDK 36.
 ./gradlew :core:testDebugUnitTest :lint:test :sample:testDebugUnitTest
 ./gradlew :core:lintDebug :sample:lintDebug
 ./gradlew :core:assembleRelease :sample:assembleDebug
-# With an emulator. CI does not run these:
+# With an emulator. device-tests.yml runs these for pull requests that change code:
 ./gradlew :core:connectedDebugAndroidTest :sample:connectedDebugAndroidTest
 ```
 
 Run what fits the change. A change to documents alone needs no Gradle run. A change to windows, dragging, permission or lifecycle needs a regression test, and a run on an emulator. If you could not run those, say so in the pull request. When a test fails, fix the cause. Do not skip, loosen or delete the test to get green.
+
+After a large change to the tests, try once whether they still notice a broken library. Break one thing at a time on a branch whose name starts with `claude/break-check-`, and look whether the unit tests or the device tests fail. Such a branch gets no pull request and is never merged. Smaller changes do not need this.
 
 ## Commits and pull requests
 
