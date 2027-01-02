@@ -1,0 +1,106 @@
+[
+ {
+  "name": "portrait-6px-off",
+  "screen": [
+   1080,
+   2400
+  ],
+  "bar": null,
+  "status": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "portrait-6px-on",
+  "screen": [
+   1080,
+   2400
+  ],
+  "bar": null,
+  "status": [
+   244,
+   81,
+   30
+  ]
+ },
+ {
+  "name": "landscape-6px-off",
+  "screen": [
+   2400,
+   1080
+  ],
+  "bar": null,
+  "status": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "landscape-6px-on",
+  "screen": [
+   2400,
+   1080
+  ],
+  "bar": null,
+  "status": [
+   244,
+   81,
+   30
+  ]
+ },
+ {
+  "name": "portrait-20px-off",
+  "screen": [
+   1080,
+   2400
+  ],
+  "bar": null,
+  "status": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "portrait-20px-on",
+  "screen": [
+   1080,
+   2400
+  ],
+  "bar": null,
+  "status": [
+   244,
+   81,
+   30
+  ]
+ },
+ {
+  "name": "landscape-20px-off",
+  "screen": [
+   2400,
+   1080
+  ],
+  "bar": null,
+  "status": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "landscape-20px-on",
+  "screen": [
+   2400,
+   1080
+  ],
+  "bar": null,
+  "status": [
+   244,
+   81,
+   30
+  ]
+ }
+]
