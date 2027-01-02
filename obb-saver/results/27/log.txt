@@ -1,0 +1,41 @@
+KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
+yes: standard output: Broken pipe
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
+Auto-selecting single ABI x86
+01-02 14:46:31.156  4681  4681 D adb.real: auth.cpp:62 generate_key(/home/runner/.android/adbkey)...
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+Service package: found
+/home/runner/.emulator_console_auth_token: 1 file pushed, 0 skipped. 0.2 MB/s (16 bytes in 0.000s)
+Unknown command: send-disable-flag
+b'OK\r\n'
+b'OK\r\n'
+b'OK\r\n'
+b'Performing Streamed Install\nSuccess\n'
+Traceback (most recent call last):
+  File "/home/runner/work/Android-OverlayViewManager/Android-OverlayViewManager/obb-saver/old.py", line 54, in <module>
+    try: main()
+         ^^^^^^
+  File "/home/runner/work/Android-OverlayViewManager/Android-OverlayViewManager/obb-saver/old.py", line 33, in main
+    look(f"--ei limit 30 --ei thick {thick}")
+  File "/home/runner/work/Android-OverlayViewManager/Android-OverlayViewManager/obb-saver/old.py", line 21, in look
+    def look(extra): print(sh(f"am start -W -n {P}/{C}.LookActivity -f 0x10008000 {extra}").strip().splitlines()[-3:]); time.sleep(2)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Android-OverlayViewManager/Android-OverlayViewManager/obb-saver/old.py", line 7, in sh
+    def sh(c): return adb("shell", c).decode(errors="replace")
+                      ^^^^^^^^^^^^^^^
+  File "/home/runner/work/Android-OverlayViewManager/Android-OverlayViewManager/obb-saver/old.py", line 6, in adb
+    def adb(*a, t=120): return subprocess.run(["adb", *a], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=t).stdout
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['adb', 'shell', 'am start -W -n com.nagopy.android.overlaybatterybar.foss/com.nagopy.android.overlaybatterybar.LookActivity -f 0x10008000 --ei limit 30 --ei thick 6']' timed out after 120 seconds
+
