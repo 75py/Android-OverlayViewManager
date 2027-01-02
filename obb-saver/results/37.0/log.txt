@@ -1,0 +1,82 @@
+KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
+yes: standard output: Broken pipe
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
+Auto-selecting single ABI x86_64
+01-02 15:21:47.277  4521  4521 D adb     : auth.cpp:62 generate_key(/home/runner/.android/adbkey)...
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+Service package: found
+/home/runner/.emulator_console_auth_token: 1 file pushed, 0 skipped. 0.2 MB/s (16 bytes in 0.000s)
+Performing Streamed Install
+Success
+BEFORE None
+ON  0 [[0.36, ["0", "Battery Saver is currently: OFF", null]]]
+OFF 0 [[0.21, ["0", "Battery Saver is currently: OFF", null]]]
+BEFORE None
+ON  1 [[0.66, ["1", "Battery Saver is currently: ON", null]]]
+OFF 1 [[0.45, ["0", "Battery Saver is currently: OFF", null]]]
+BEFORE None
+ON  2 [[0.53, ["1", "Battery Saver is currently: ON", null]]]
+OFF 2 [[0.26, ["0", "Battery Saver is currently: OFF", null]]]
+BEFORE None
+ON  3 [[0.31, ["1", "Battery Saver is currently: ON", null]]]
+OFF 3 [[0.2, ["0", "Battery Saver is currently: OFF", null]]]
+BEFORE None
+ON  4 [[0.24, ["1", "Battery Saver is currently: ON", null]]]
+OFF 4 [[0.32, ["0", "Battery Saver is currently: OFF", null]]]
+BROADCAST  idx: 0
+      DELIVERED scheduled +1ms terminal 0 (-1) #2: BroadcastFilter{7bc4d7b 10199/u-1 ReceiverList{cc5210a 1163 com.android.systemui/10199/u-1 remote:7cbdd75}}
+        reason: assuming delivered
+        queue idx: 0
+    Historical Broadcast #5:
+      BroadcastRecord{b72720b android.os.action.POWER_SAVE_MODE_CHANGED/u-1/0x1081} to user -1
+      Intent { act=android.os.action.POWER_SAVE_MODE_CHANGED flg=0x40000010 xflg=0x4 }
+      caller=android 652:system/1000 pid=652 uid=1000 realCallingUid=1000
+      enqueueClockTime=2027-01-02 15:25:09.000 dispatchClockTime=2027-01-02 15:25:09.001
+      dispatchTime=-15s27ms (+1ms since enq) finishTime=-14s527ms (+500ms since disp)
+      nextReceiver=14
+      terminalCount=14
+      DELIVERED scheduled +1ms terminal 0 (-1) #0: BroadcastFilter{e4d6a8f 1000/u-1 ReceiverList{52af5ee 652 system/1000/u-1 local:32a2769}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +1ms terminal 0 (-1) #1: BroadcastFilter{ad5ffa0 1000/u0 ReceiverList{f2d60a3 652 system/1000/u0 local:df67d2}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +1ms terminal 0 (-1) #2: BroadcastFilter{2ff9e38 1000/u0 ReceiverList{8067a9b 652 system/1000/u0 local:d954eaa}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +1ms terminal 0 (-1) #3: BroadcastFilter{431699f 10199/u0 ReceiverList{5d2473e 1163 com.android.systemui/10199/u0 remote:fa1abf9}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +1ms terminal 0 (-1) #4: BroadcastFilter{b299fdf 1001/u0 ReceiverList{3cc6e7e 1327 com.android.phone/1001/u0 remote:29ae839}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +1ms terminal 0 (-1) #5: BroadcastFilter{f2636b8 10199/u-1 ReceiverList{5be251b 1163 com.android.systemui/10199/u-1 remote:70f132a}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +501ms terminal 0 (-1) #6: BroadcastFilter{53f9a20 10149/u0 ReceiverList{22ad523 1974 com.google.android.as/10149/u0 remote:94fde52}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +501ms terminal 0 (-1) #7: BroadcastFilter{686ac83 10209/u0 ReceiverList{4a0f732 14750 com.google.android.gms/10209/u0 remote:206133d}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +501ms terminal 0 (-1) #8: BroadcastFilter{47df449 10209/u0 ReceiverList{8290a50 14750 com.google.android.gms/10209/u0 remote:4f02813}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +501ms terminal 0 (-1) #9: BroadcastFilter{6f7e3 10209/u0 ReceiverList{1cfd412 14750 com.google.android.gms/10209/u0 remote:824d79d}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +501ms terminal 0 (-1) #10: BroadcastFilter{cca687d 10209/u0 ReceiverList{e929ed4 14750 com.google.android.gms/10209/u0 remote:350ec27}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +501ms terminal 0 (-1) #11: BroadcastFilter{be4d440 10209/u0 ReceiverList{ed623c3 14750 com.google.android.gms/10209/u0 remote:bb2c372}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +501ms terminal 0 (-1) #12: BroadcastFilter{2a3a482 10209/u0 ReceiverList{cfce3cd 14750 com.google.android.gms/10209/u0 remote:67fb564}}
+        reason: assuming delivered
+        queue idx: 0
+      DELIVERED scheduled +501ms terminal 0 (-1) #13: BroadcastFilter{9319b73 10209/u0 ReceiverList{6d78be2 14750 com.google.android.gms/10209/u0 remote:f3c4cad}}
+        reason: assuming delivered
+        queue idx: 0
+    Historical Broadcast #6:
+      BroadcastRecord{7f5518a android.intent.action.CONFIGURATION_CHANGED/u-1
