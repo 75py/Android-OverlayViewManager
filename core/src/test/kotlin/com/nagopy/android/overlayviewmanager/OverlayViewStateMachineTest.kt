@@ -282,8 +282,12 @@ class OverlayViewStateMachineTest {
         )
 
         assertEquals(240, overlay.spec.width)
+        assertEquals(240, backend.lastSuccessfulParams!!.width)
         assertEquals(80, backend.lastSuccessfulParams!!.height)
         assertEquals(12, backend.lastSuccessfulParams!!.x)
+        assertEquals(34, backend.lastSuccessfulParams!!.y)
+        assertEquals(.2f, backend.lastSuccessfulParams!!.horizontalMargin, 0f)
+        assertEquals(.3f, backend.lastSuccessfulParams!!.verticalMargin, 0f)
         assertEquals(.7f, backend.lastSuccessfulParams!!.alpha, 0f)
         view.performClick()
         assertEquals(1, clicks)
