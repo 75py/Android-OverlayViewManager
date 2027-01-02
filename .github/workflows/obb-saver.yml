@@ -11,23 +11,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: ['24', '26', '27']
+        api: ['37.0', '37.0-b']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { repository: 75py/Android-OverlayBatteryBar, ref: df14dd8fd9ba0ca0f4e162479cbd86845834fc65, path: obb, persist-credentials: false }
+        with: { repository: 75py/Android-OverlayBatteryBar, ref: 3534ca5f2435d821b64ebbc5ac909fc9cc132f0b, path: obb, persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { repository: 75py/android-acceptance, ref: 4618cdf2ade71761b01786a123dccfcd76d9153a, path: aa, persist-credentials: false }
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: '17' }
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg python3-pil >/dev/null 2>&1; which ffmpeg; python3 -c 'import PIL'
-          cd obb; git apply ../obb-saver/look.patch
+          cd obb; git apply ../obb-saver/look.patch; sed -i 's/Build.VERSION.SDK_INT >= Build.VERSION_CODES.P || //' app/src/main/java/com/nagopy/android/overlaybatterybar/BatteryBarDelegate.kt; git diff --stat
           mkdir -p ~/.gradle/init.d; cp ../obb-saver/copy.gradle ~/.gradle/init.d/
           ./gradlew :app:assembleFossAcceptance --console=plain -q; cp app/build/outputs/apk/foss/acceptance/app-foss-acceptance.apk ../apk.apk
           # Android 8.1 has Google's image only for 32 bits.
           sed -i 's/if \[ "$level" -lt 26 \]; then/if [ "$level" -lt 26 ] || [ "$level" = 27 ]; then/' ../aa/scripts/run-on-emulator.sh
-      - run: ANDROID_API=${{ matrix.api }} aa/scripts/run-on-emulator.sh timeout 900 python3 -u obb-saver/old.py ${{ matrix.api }} 2>&1 | tee log.txt
+      - run: aa/scripts/run-on-emulator.sh timeout 900 python3 -u obb-saver/delay.py 2>&1 | tee log.txt
       - if: always()
         run: |
           mkdir -p "obb-saver/results/${{ matrix.api }}"; cp log.txt "obb-saver/results/${{ matrix.api }}/" || true
